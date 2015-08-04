@@ -30,15 +30,13 @@ Models:
     Answer_Choices(id, question_id[FK], text, correct)
     A question has answer choices, one of which is correct (boolean).
 
-    Quizzes_Students(id, quiz_id[FK], student_id[FK], date_submitted, score)
+    Student_Submissions(id, quiz_id[FK], student_id[FK], date_submitted, score)
     Keep track of which student took which quizzes and their score.
 
-    Students_Answers(id, student_id[FK], answer_id[FK]): 
+    Submission_Answers(id, submission_id[FK], answer_id[FK]): 
     (assuming a question only belongs to one quiz).
     Store student answers to questions on a quiz. Allows us to gauge student strengths 
     and weaknesses. Also allows us to determine which questions tend to be tough/easy. 
-    This table is normalized, so it's not very convenient. 
-    Probably a good idea to have a view which contains quiz and question for each record.
 
 Further Questions:
 
