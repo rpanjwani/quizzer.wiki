@@ -28,7 +28,9 @@ Questions:
 - What is the signup process? Does a teacher enroll his/her students?
 - Do we want to restrict teachers in a school to access only their students' records?
 - Is there a quiz time limit? e.g. 30 minutes
-- Can teachers customize quizzes: a. create their own questions/quizzes, b. create a custom quiz assembled from a question bank?
+- Can teachers customize quizzes: 
+  - create their own questions/quizzes, 
+  - create a custom quiz assembled from a question bank?
 - Will a question be reused on different quizzes? The above model assumes that a question only belongs to one quiz. It's better to reuse a question, rather than copy it and to give it a new id for a different quiz in terms of metrics and analytics.
 - Can teachers prompt students to take certain quizzes at certain times to accompany the course work?
 - Can teachers restrict students from taking quizzes? Dictate as to when they can take a quiz?
