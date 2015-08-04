@@ -1,6 +1,9 @@
+Initial modeling of a quiz app:
+
 Models:
 
-    Schools(id, name, address, state, zip_code)
+Need to keep track of which schools are using it and whether to cut off access based on payments, etc.
+    Schools(id, name, address, state, zip_code, active)
 
     Users (id, school_id, name, password, password_salt, start_date, end_date, active, role_id[FK])
 
