@@ -2,38 +2,38 @@ Initial modeling of a quiz app:
 
 Models:
 
-    Schools(id, name, address, state, zip_code, active)
+    **Schools(id, name, address, state, zip_code, active)**
     Probably need to keep track of which schools are using it and whether to cut off 
     access based on payments, etc.
 
-    Users (id, school_id, name, password, password_salt, start_date, end_date, active, role_id[FK])
+    **Users (id, school_id, name, password, password_salt, start_date, end_date, active, role_id[FK])**
     Some way of tracking users (and their role) and which school they belong to and the ability 
     for them to log in using password credentials. The user has no access if they're not active.
 
-    Roles(id, title, desc)
+    **Roles(id, title, desc)**
     Student, teacher, principal, admin, etc.
 
-    Privileges(id, title, desc, url)
+    **Privileges(id, title, desc, url)**
     Privileges determines access. Url refers to a page or a route. Application logic can 
     determine who has access to which portion of the site. E.g. looking at a list of 
     teachers in a school who use the app, or looking at student scores, etc.
 
-    Roles_Privileges(id, role_id[FK], privilege_id[FK])
+    **Roles_Privileges(id, role_id[FK], privilege_id[FK])**
     Privileges are strictly based on roles to make it easy to manage them.
 
-    Quizzes(id, desc, max_score(calculated))
+    **Quizzes(id, desc, max_score(calculated))**
     max_score is automatically calculated based on question points (via triggers, etc.).
 
-    Questions(id, quiz_id[FK], text, points)
+    **Questions(id, quiz_id[FK], text, points)**
     A quiz will contain a set of questions each of which has designated points.
 
-    Answer_Choices(id, question_id[FK], text, correct)
+    **Answer_Choices(id, question_id[FK], text, correct)**
     A question has answer choices, one of which is correct (boolean).
 
-    Student_Submissions(id, quiz_id[FK], student_id[FK], date_submitted, score)
+    **Student_Submissions(id, quiz_id[FK], student_id[FK], date_submitted, score)**
     Keep track of which student took which quizzes and their score.
 
-    Submission_Answers(id, submission_id[FK], answer_id[FK]): 
+    **Submission_Answers(id, submission_id[FK], answer_id[FK]): **
     (assuming a question only belongs to one quiz).
     Store student answers to questions on a quiz. Allows us to gauge student strengths 
     and weaknesses. Also allows us to determine which questions tend to be tough/easy. 
